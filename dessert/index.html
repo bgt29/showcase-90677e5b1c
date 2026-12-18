@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="./bakery.css">
   <link rel="stylesheet" href="./order.css">
   <title>Крошка · Десерты к празднику · Демо</title>
-  <script defer src="./order.js"></script>
+  <script defer src="./order.js?v=de6157494321"></script>
 </head>
 <body id="top">
 <a class="skip" href="#gift">К выбору набора</a>
@@ -32,17 +32,17 @@
       </div>
       <figure class="bake-picture">
         <img src="./assets/tarts.webp" width="1122" height="1402" fetchpriority="high" alt="Малиновые тарталетки в зелёной коробке с красной лентой">
-        <figcaption><span>Самовывоз</span><strong>28 · 29 · 30</strong><span>декабря</span></figcaption>
+        <figcaption><span>Самовывоз</span><strong>По датам</strong><span>ниже</span></figcaption>
       </figure>
     </div>
   </div>
   <section class="wrap pickup-view" aria-labelledby="when" id="pickup" tabindex="-1">
-    <div><p class="kicker"><span></span>Самовывоз · Демо</p><h2 id="when">К какому <em>дню?</em></h2></div>
+    <div><p class="kicker"><span></span>Самовывоз · Демо</p><h2 id="when">К какому <em>дню?</em></h2><p class="note" id="expired" hidden>Прежняя дата недоступна. Выберите другой день.</p></div>
     <div class="pickup-strip" role="group" aria-labelledby="when">
-      <button type="button" aria-pressed="true" data-day="28"><b>28</b><small>декабря</small><span>6 мест</span></button>
-      <button type="button" aria-pressed="false" data-day="29"><b>29</b><small>декабря</small><span>3 места</span></button>
-      <button type="button" aria-pressed="false" data-day="30"><b>30</b><small>декабря</small><span>1 место</span></button>
-      <button type="button" disabled><b>31</b><small>декабря</small><span>Мест нет</span></button>
+      <button type="button" aria-pressed="true"><b>–</b><small></small><span>6 мест</span></button>
+      <button type="button" aria-pressed="false"><b>–</b><small></small><span>3 места</span></button>
+      <button type="button" aria-pressed="false"><b>–</b><small></small><span>1 место</span></button>
+      <button type="button" disabled><b>–</b><small></small><span>Мест нет</span></button>
     </div>
   </section>
   <section class="wrap bake-shop" id="gift" aria-label="Демонстрация предзаказа десертов" tabindex="-1">
@@ -53,15 +53,15 @@
         <h2 id="choose">Выберите <em>набор</em></h2>
         <div id="products" role="group" aria-labelledby="choose"></div>
         <p id="details" aria-live="polite"></p>
-        <div class="date-line"><span id="current"></span><a href="#pickup">Сменить дату</a></div>
-        <button type="button" class="primary" id="next">К оформлению <span id="price"></span> →</button>
+        <div class="date-line"><span id="current" role="status"></span><a href="#pickup">Сменить дату</a></div>
+        <button type="button" class="primary" id="next"><span id="next-label">К оформлению</span> <span id="price"></span> →</button>
         <p class="note">Дальше выберите текст открытки и проверьте заказ. Личные данные не нужны.</p>
       </div>
       <div id="review" hidden>
         <p class="kicker"><span></span>Демо · Оформление</p>
         <h2>Подарочная <em>открытка</em></h2>
         <div class="wishes" role="group" aria-label="Пожелание на открытке">
-          <button type="button" aria-pressed="true">С Новым годом!</button>
+          <button type="button" aria-pressed="true">С праздником!</button>
           <button type="button" aria-pressed="false">С любовью</button>
           <button type="button" aria-pressed="false">Без открытки</button>
         </div>

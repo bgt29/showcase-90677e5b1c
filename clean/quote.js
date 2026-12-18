@@ -38,7 +38,8 @@ if(wipe){
 const calc=$('#calc');
 const choices=Object.entries(jobs).map(([id,j],i)=>'<label class="type"><input type="radio" name="kind" value="'+id+'" '+(i===0?'checked':'')+'><span>'+j.title+'<b>'+rub(j.price)+'/м²</b></span></label>').join('');
 const options=Object.entries(extras).map(([id,j])=>'<label class="extra"><input type="checkbox" name="extra" value="'+id+'">'+j.title+'<span>+ '+rub(j.price)+'</span></label>').join('');
-const days=[27,28,29].map((n,i)=>'<label class="type"><input type="radio" name="day" value="'+n+'" '+(['checked','','disabled'][i])+'><span>'+n+' дек.<b>'+(i===2?'Занято':'Свободно')+'</b></span></label>').join('');
+const days=['Свободно','Свободно','Занято'].map((state,i)=>
+  '<label class="type"><input type="radio" name="day" '+(['checked','','disabled'][i])+'><span><time></time><b>'+state+'</b></span></label>').join('');
 $('#min').textContent='от '+rub(Math.min(...Object.values(jobs).map(o=>o.price))*20);
 calc.innerHTML=`
 <div id="plan"><div class="params">
@@ -47,7 +48,7 @@ calc.innerHTML=`
 <div class="scale"><input type="range" id="slider" aria-label="Площадь квартиры в квадратных метрах" min="20" max="200" value="50"><div class="precise"><button id="minus" type="button" aria-label="Уменьшить на 1 м²">−</button><output id="area" for="slider">50 м²</output><button type="button" id="plus" aria-label="Увеличить на 1 м²">+</button></div></div><p class="hint">От 20 до 200 м²</p></fieldset>
 <fieldset><legend>Дополнительно</legend>${options}</fieldset></div>
 <div class="summary"><h3>Ваша уборка</h3><div id="total" aria-live="polite"></div>
-<fieldset><legend>Желаемый день</legend><div class="days">${days}</div></fieldset>
+<fieldset><legend>Желаемый день</legend><div class="days">${days}</div><p class="hint" id="dayNote" role="status" hidden></p></fieldset>
 <p class="hint">Демо без записи и оплаты. Цены и даты приведены для примера.</p>
 <button type="button" class="primary" id="finish">Посмотреть смету <span aria-hidden="true">↗</span></button></div></div>
 <section class="summary accepted" hidden tabindex="-1" aria-labelledby="heading">
@@ -57,11 +58,44 @@ calc.innerHTML=`
 <p class="hint">Ничего не отправлено. Заявка не создана, выезд не назначен.</p>
 <div class="btns"><button type="button" id="back" class="primary">Изменить расчёт</button><button type="button" id="again" class="pill">Новый расчёт</button></div>
 </section>`;
+const dayInputs=[...calc.querySelectorAll('[name=day]')];
+const dayKey=date=>[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+let calendarDay='',midnightTimer;
+function refreshDays(){
+  const now=new Date(), today=dayKey(now);
+  const localDay=(offset,hour)=>new Date(now.getFullYear(),now.getMonth(),now.getDate()+offset,hour);
+  clearTimeout(midnightTimer);
+  midnightTimer=setTimeout(refreshDays,localDay(1,0)-now+50);
+  if(today===calendarDay)return;
+  const previous=$('[name=day]:checked')?.value;
+  const firstRender=!calendarDay;
+  calendarDay=today;
+  dayInputs.forEach((input,i)=>{
+    const date=localDay(i+1,12), key=dayKey(date);
+    const label=input.parentElement.querySelector('time');
+    input.value=label.dateTime=key;
+    label.textContent=date.toLocaleDateString('ru-RU',{day:'numeric',month:'short'});
+    input.dataset.date=date.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+    input.setAttribute('aria-label',input.dataset.date+(input.disabled?', занято':', свободно'));
+    input.checked=!input.disabled&&(firstRender?i===0:key===previous);
+  });
+  update();
+  if($('#plan').hidden&&$('#finish').disabled){
+    showReceipt(false);
+    dayInputs[0].focus();
+  }
+}
 function update(){
   const m2=Number($('#slider').value);
   $('#minus').disabled=m2<=20; $('#plus').disabled=m2>=200; const kind=$('[name=kind]:checked').value;
   const job=jobs[kind], parts=[...document.querySelectorAll('[name=extra]:checked')].map(e=>e.value);
-  const date=$('[name=day]:checked').value+' декабря';
+  const date=$('[name=day]:checked:not(:disabled)')?.dataset.date;
+  $('#finish').disabled=!date;
+  const note=$('#dayNote');
+  if(note.hidden!==Boolean(date)){
+    note.hidden=Boolean(date);
+    note.textContent=date?'':'Выбранный день уже недоступен. Выберите другую дату.';
+  }
   $('#area').textContent=m2+' м²';
   $('#slider').setAttribute('aria-valuetext',m2+' м²');
   $('#details').innerHTML='<p>'+job.blurb+'</p><ul>'+job.features.map(f=>'<li>'+f+'</li>').join('')+'</ul>';
@@ -69,10 +103,10 @@ function update(){
     parts.map(k=>'<div class="line"><span>'+extras[k].title+'</span><b>'+rub(extras[k].price)+'</b></div>').join('')+
     '<div class="line sum">Итого <strong>'+rub(estimate(defaults,kind,m2,parts))+'</strong></div>';
   $('#total').innerHTML='<p>'+job.title+'</p>'+breakdown;
-  $('#selection').textContent=job.title+' · '+date;
+  $('#selection').textContent=date?job.title+' · '+date:'';
   $('#receipt').innerHTML=breakdown;
 }
-$('#plan').oninput=update; $('#minus').onclick=()=>{$('#slider').stepDown();update();}; $('#plus').onclick=()=>{$('#slider').stepUp();update();};
+$('#plan').oninput=()=>{refreshDays();update();}; $('#minus').onclick=()=>{$('#slider').stepDown();update();}; $('#plus').onclick=()=>{$('#slider').stepUp();update();};
 function showReceipt(final){
   $('#plan').hidden=final;
   $('.accepted').hidden=!final;
@@ -80,12 +114,20 @@ function showReceipt(final){
   target.focus({preventScroll:true});
   target.scrollIntoView({block:final?'center':'start',behavior:'instant'});
 }
-$('#finish').onclick=()=>showReceipt(true);
-$('#back').onclick=()=>showReceipt(false);
+$('#finish').onclick=()=>{
+  refreshDays();
+  if(!$('#finish').disabled)showReceipt(true);
+  else dayInputs[0].focus();
+};
+$('#back').onclick=()=>{refreshDays();showReceipt(false);};
 $('#again').onclick=()=>{
+  refreshDays();
   $('#slider').value='50';
   document.querySelectorAll('#plan input:not([type=range])').forEach(el=>{el.checked=el.defaultChecked;});
   update();showReceipt(false);
 };
-document.querySelectorAll('a[href="#price"]').forEach(a=>a.onclick=()=>{if($('#plan').hidden)showReceipt(false)});
-update();
+document.querySelectorAll('a[href="#price"]').forEach(a=>a.onclick=()=>{refreshDays();if($('#plan').hidden)showReceipt(false)});
+window.addEventListener('pageshow',refreshDays);
+window.addEventListener('focus',refreshDays);
+document.addEventListener('visibilitychange',refreshDays);
+refreshDays();
