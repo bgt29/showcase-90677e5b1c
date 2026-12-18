@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#14362a">
+  <link rel="icon" href="./assets/cookie.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./bakery.css">
+  <link rel="stylesheet" href="./order.css">
+  <title>Крошка · Десерты к празднику · Демо</title>
+  <script defer src="./order.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#gift">К выбору набора</a>
+<main>
+  <div class="bake-cover">
+    <div class="wrap bake-head">
+      <div class="wordmark"><a href="#top" class="brand">Крошка</a><span class="demo-tag">Демо</span></div>
+      <a href="#pickup" class="city">Даты самовывоза ↓</a>
+    </div>
+    <div class="wrap collection">
+      <div class="bake-copy">
+        <p class="kicker"><span></span>Частная кондитерская</p>
+        <h1>Праздник<br><em>в коробке</em></h1>
+        <p data-intro>Соберём десерты утром в день выдачи, перевяжем коробку лентой и добавим открытку с вашим пожеланием.</p>
+        <div class="bake-actions"><a class="primary" href="#gift" id="start">Выбрать набор <span aria-hidden="true">→</span></a><span>от 1 250 ₽</span></div>
+      </div>
+      <figure class="bake-picture">
+        <img src="./assets/tarts.webp" width="1122" height="1402" fetchpriority="high" alt="Малиновые тарталетки в зелёной коробке с красной лентой">
+        <figcaption><span>Самовывоз</span><strong>28 · 29 · 30</strong><span>декабря</span></figcaption>
+      </figure>
+    </div>
+  </div>
+  <section class="wrap pickup-view" aria-labelledby="when" id="pickup" tabindex="-1">
+    <div><p class="kicker"><span></span>Самовывоз · Демо</p><h2 id="when">К какому <em>дню?</em></h2></div>
+    <div class="pickup-strip" role="group" aria-labelledby="when">
+      <button type="button" aria-pressed="true" data-day="28"><b>28</b><small>декабря</small><span>6 мест</span></button>
+      <button type="button" aria-pressed="false" data-day="29"><b>29</b><small>декабря</small><span>3 места</span></button>
+      <button type="button" aria-pressed="false" data-day="30"><b>30</b><small>декабря</small><span>1 место</span></button>
+      <button type="button" disabled><b>31</b><small>декабря</small><span>Мест нет</span></button>
+    </div>
+  </section>
+  <section class="wrap bake-shop" id="gift" aria-label="Демонстрация предзаказа десертов" tabindex="-1">
+    <figure class="bake-focus"><div data-live><img id="photo" src="./assets/tarts.webp" width="1122" height="1402" alt="Тарталетки с малиной"></div><figcaption><span data-selection></span><span data-size></span></figcaption></figure>
+    <div class="module">
+      <div id="catalog">
+        <p class="kicker"><span></span>Демо · Наборы</p>
+        <h2 id="choose">Выберите <em>набор</em></h2>
+        <div id="products" role="group" aria-labelledby="choose"></div>
+        <p id="details" aria-live="polite"></p>
+        <div class="date-line"><span id="current"></span><a href="#pickup">Сменить дату</a></div>
+        <button type="button" class="primary" id="next">К оформлению <span id="price"></span> →</button>
+        <p class="note">Дальше выберите текст открытки и проверьте заказ. Личные данные не нужны.</p>
+      </div>
+      <div id="review" hidden>
+        <p class="kicker"><span></span>Демо · Оформление</p>
+        <h2>Подарочная <em>открытка</em></h2>
+        <div class="wishes" role="group" aria-label="Пожелание на открытке">
+          <button type="button" aria-pressed="true">С Новым годом!</button>
+          <button type="button" aria-pressed="false">С любовью</button>
+          <button type="button" aria-pressed="false">Без открытки</button>
+        </div>
+        <div id="card" aria-live="polite"></div>
+      </div>
+      <div id="done" hidden>
+        <p class="kicker"><span></span>Демо · Итог</p>
+        <h2>Всё <em>готово</em></h2>
+        <p class="confirmation">Демо завершено. Ничего не отправлено. Заказ не создан, место не забронировано.</p>
+      </div>
+      <div id="summary" hidden>
+        <dl>
+          <div><dt>Набор</dt><dd id="item"></dd></div>
+          <div><dt>Самовывоз</dt><dd id="date"></dd></div>
+          <div><dt>Получатель</dt><dd>Анна · пример</dd></div>
+          <div><dt>Открытка</dt><dd id="message"></dd></div>
+          <div><dt>Итого</dt><dd id="total"></dd></div>
+        </dl>
+        <div id="actions">
+          <p class="note">В демо заказ никуда не отправляется. Оплаты нет.</p>
+          <button type="button" class="primary" id="finish">Завершить демо →</button>
+          <button type="button" class="text-btn" id="back">← Изменить набор или дату</button>
+        </div>
+        <button type="button" class="primary" id="reset" hidden>Начать заново</button>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-top"><a href="#top" class="brand">Крошка</a><a href="#top">Наверх ↑</a></div>
+<div class="wrap footer-bottom">Демо вымышленной кондитерской. Цены и даты приведены для примера.</div></footer>
+<noscript>Для выбора набора включите JavaScript.</noscript>
+</body>
+</html>

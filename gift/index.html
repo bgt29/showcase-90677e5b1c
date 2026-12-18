@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+  <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex">
+  <meta name="theme-color" content="#f7f3eb">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./fonts/fonts.css">
+  <link rel="stylesheet" href="./base.css">
+  <link rel="stylesheet" href="./widget.css">
+  <title>Снято. Подарочный сертификат в студию автопортрета</title>
+  <link rel="stylesheet" href="./studio.css">
+  <link rel="preload" href="./fonts/onest-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./fonts/cormorant-i600-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <script defer src="./vendor/gsap.min.js"></script>
+  <script defer src="./vendor/ScrollTrigger.min.js"></script>
+  <script type="module" src="./studio.js"></script>
+</head>
+<body data-tenant="studio" id="top">
+<a class="skip" href="#gift">К выбору сертификата</a>
+<div class="light" aria-hidden="true"></div>
+<header class="wrap site-head">
+  <div class="wordmark"><a href="#top" class="brand" aria-label="Снято, в начало"><img src="./assets/mark.svg" width="38" height="38" alt="">снято.</a><span class="demo-tag">Демо</span></div>
+  <nav aria-label="На странице">
+    <a href="#about">О студии</a><a href="#gift">Сертификаты</a><a href="#answers">Вопросы</a>
+  </nav>
+  <a class="city" href="#place"><span data-icon="pin"></span><span data-city>Город</span></a>
+  <button type="button" class="nav-button" aria-label="Меню" aria-expanded="false" aria-controls="navsmall"><i></i><i></i></button>
+  <div id="navsmall" hidden><a href="#about">О студии</a><a href="#gift">Сертификаты</a><a href="#answers">Вопросы</a><a href="#place">О проекте</a></div>
+</header>
+<main>
+  <div class="wrap showcase" id="showcase">
+    <div class="hero-copy">
+      <div class="heading-wrap">
+        <p class="kicker"><span></span>Студия автопортрета</p>
+        <h1>Фотосессия<br><em>в подарок</em></h1>
+      </div>
+      <div class="intro-body">
+        <p class="hero-desc" data-intro>В зале только вы, зеркало и пульт. Нажмите на кнопку, и камера за зеркалом сделает кадр.</p>
+        <div class="hero-actions"><a class="primary" data-hero-cta href="#gift">Выбрать сертификат <span data-icon="arrow"></span></a><span class="from" data-min></span></div>
+      </div>
+      <a class="scroll-hint" href="#gift"><span data-icon="down"></span>Листайте вниз</a>
+    </div>
+    <div class="rail">
+      <div class="stage">
+        <div class="art-stack" aria-hidden="true">
+  <div class="art-group">
+    <div class="cast-shadow"></div>
+    <div class="ev-back"></div>
+    <div class="ev-inside"></div>
+    <div class="gift-insert"><span class="insert-sun"></span><b>снято.</b><em>Сертификат</em></div>
+    <figure class="print solo-shot"><div class="film"><img data-photo alt="" width="1122" height="1402" fetchpriority="high" src="./assets/solo.webp"></div><figcaption>снято. &nbsp; / &nbsp; 01</figcaption></figure>
+    <figure class="print pair-shot"><div class="film"><img data-photo alt="" width="1122" height="1402" fetchpriority="high" src="./assets/couple.webp"></div><figcaption>снято. &nbsp; / &nbsp; 02</figcaption></figure>
+    <div class="ev-front">
+      <div class="fold-l"></div><div class="fold-r"></div><div class="fold-b"></div>
+      <div class="hand-note">для тебя
+        <svg viewBox="0 0 56 48" fill="none" stroke="currentColor"><path d="M27 42C16 26 1 17 6 8S26 12 27 21C32 3 48 0 50 9S37 31 25 43M27 20C22 3 9 2 7 9" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div class="paper-seal">
+        <svg viewBox="0 0 104 104"><defs><path id="stamp-circle" d="M 52,52 m -37,0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0"/></defs>
+        <circle r="49" cx="52" cy="52" fill="none" stroke="currentColor" stroke-width=".75"/>
+        <text><textPath href="#stamp-circle" textLength="228">СТУДИЯ АВТОПОРТРЕТА · СНЯТО · </textPath></text></svg>
+        <img src="./assets/mark.svg" width="40" height="40" alt="">
+      </div>
+    </div>
+  </div>
+</div>
+        <div class="live-preview" data-live></div>
+      </div>
+    </div>
+    <section class="shop" id="gift" aria-label="Подарочные сертификаты" tabindex="-1">
+      <div class="module" data-order>
+        <p role="status">Загружаем варианты съёмки…</p>
+      </div>
+    </section>
+  </div>
+  <section class="studio-info" id="about">
+    <div class="wrap info-layout">
+      <div class="room-view"><img hidden data-src="./assets/room.webp" alt="Зал с зеркалом, мягким светом и красным стулом на светлом фоне" data-photo width="1536" height="1024"><noscript><img src="./assets/room.webp" alt="Зал с зеркалом, мягким светом и красным стулом на светлом фоне" data-photo loading="lazy" width="1536" height="1024"></noscript></div>
+      <div class="about-copy">
+        <p class="kicker"><span></span>Как проходит съёмка</p>
+        <h2>По ту сторону<br><em>зеркала</em></h2>
+        <ol>
+          <li><div><h3>Весь зал ваш</h3><p>Администратор объяснит, как пользоваться пультом, и оставит вас в студии.</p></div></li>
+          <li><div><h3>Вы сами ловите момент</h3><p>Камера спрятана за зеркалом. Видите себя, нажимаете кнопку и сразу смотрите кадр на экране.</p></div></li>
+          <li><div><h3>Все удачные кадры останутся у вас</h3><p>На следующий день вы получите ссылку на цветные и чёрно-белые фотографии.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+  <section class="wrap answers" id="answers">
+    <div><p class="kicker"><span></span>Перед покупкой</p><h2>Остались<br><em>вопросы?</em></h2></div>
+    <div class="answers-body">
+      <details><summary>Как вручить подарок?<span data-icon="plus"></span></summary><p>Выберите подпись и скачайте открытку в формате PNG. Её можно распечатать или переслать. В демо открытка не даёт права на съёмку.</p></details>
+      <details><summary>Нужно ли сразу выбрать дату?<span data-icon="plus"></span></summary><p data-terms>Дату съёмки выбирает получатель.</p></details>
+      <details><summary>Что написать на открытке?<span data-icon="plus"></span></summary><p>Выберите один из готовых вариантов. Подпись и пожелание сразу появятся на открытке.</p></details>
+      <details><summary>Получатель увидит цену?<span data-icon="plus"></span></summary><p>На открытке только формат съёмки, имя и ваши слова. Цена остаётся на странице выбора.</p></details>
+      <a href="#gift" class="primary">Выбрать сертификат <span data-icon="arrow"></span></a>
+    </div>
+  </section>
+</main>
+<footer id="place">
+  <div class="wrap footer-top"><a href="#top" class="brand" aria-label="Снято, в начало"><img src="./assets/mark.svg" width="38" height="38" alt="">снято.</a><span data-city>Город</span><span data-contact>Демонстрационная студия</span><a href="#top">Наверх ↑</a></div>
+  <div class="wrap footer-bottom"><span>Вымышленная студия. Оплата и запись отключены.</span><a href="#gift">К сертификатам</a></div>
+</footer>
+<noscript>Для выбора формата и создания открытки включите JavaScript.</noscript>
+</body>
+</html>
