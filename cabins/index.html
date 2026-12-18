@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="theme-color" content="#142d34">
 <title>Тише · Дом среди сосен · Демо</title>
 <link rel="icon" href="./pine.svg"><link rel="stylesheet" href="./fonts/fonts.css">
-<link rel="stylesheet" href="./shared.css"><link rel="stylesheet" href="./home.css"><script src="./guest.js" defer></script>
+<link rel="stylesheet" href="./shared.css"><link rel="stylesheet" href="./home.css"><script src="./guest.js?v=2" defer></script>
 </head>
 <body>
 <a href="#formbar" class="skip">К подбору дат</a>
@@ -21,7 +21,7 @@
 <button class="nav-date" data-book aria-haspopup="dialog">Выбрать даты <span data-arrow></span></button>
 </header>
 <div class="intro">
-<p class="caps"><i></i>Зима 2026 / 27</p>
+<p class="caps"><i></i><span data-winter>Зима 2026 / 27</span></p>
 <h1>Дом среди<br><em>сосен</em></h1>
 <p class="lead">Камин, окна в пол и лес за порогом.<br>Целый дом для 1–4 гостей.</p>
 </div>
@@ -53,12 +53,12 @@
 <h2>Детали <em>отдыха</em></h2>
 <details open><summary>Когда заезд и выезд?</summary><p>Заезжайте после 15:00, выезд до 12:00. Оплачиваются только ночи. Утром можно уехать, даже если на этот день уже есть заезд.</p></details>
 <details><summary>Как рассчитывается стоимость?</summary><p id="rules">Цена указана за весь дом для 1–4 гостей. Ночи с пятницы и субботы считаем по тарифу выходного дня.</p></details>
-<details><summary>Можно ли забронировать дом?</summary><p>Это вымышленный дом. В демо можно выбрать даты зимы 2026/27 и увидеть стоимость поездки. Брони и оплаты нет. При обновлении страницы выбор сбросится.</p></details>
+<details><summary>Можно ли забронировать дом?</summary><p>Это вымышленный дом. В демо можно выбрать даты зимнего сезона и увидеть стоимость поездки. Сегодняшняя дата определяется по вашему устройству. Брони и оплаты нет. При обновлении страницы выбор сбросится.</p></details>
 <button class="act" data-book aria-haspopup="dialog">Выбрать даты <span data-arrow></span></button>
 </div>
 </section>
 </main>
-<footer><div class="wrap"><a class="brand" href="#top">Тише</a><small>Демо вымышленного дома · Зима 2026 / 27</small><a href="#formbar">К выбору дат</a></div></footer>
+<footer><div class="wrap"><a class="brand" href="#top">Тише</a><small>Демо вымышленного дома · <span data-winter>Зима 2026 / 27</span></small><a href="#formbar">К выбору дат</a></div></footer>
 <dialog id="picker" aria-labelledby="modal-heading"></dialog>
 <noscript>Для расчёта стоимости включите JavaScript.</noscript>
 </body></html>
