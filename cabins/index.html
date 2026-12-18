@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive,nosnippet,noimageindex"><meta name="theme-color" content="#142d34">
+<title>Тише · Дом среди сосен · Демо</title>
+<link rel="icon" href="./pine.svg"><link rel="stylesheet" href="./fonts/fonts.css">
+<link rel="stylesheet" href="./shared.css"><link rel="stylesheet" href="./home.css"><script src="./guest.js" defer></script>
+</head>
+<body>
+<a href="#formbar" class="skip">К подбору дат</a>
+<main id="top">
+<section class="hero" aria-label="Отдых за городом">
+<div class="landscape"><img src="./exterior.webp" fetchpriority="high" id="cover" width="1672" height="941" alt="Вечерний свет в окнах дома посреди заснеженных сосен"></div>
+<div class="hero-body wrap">
+<header>
+<div class="identity"><a class="brand" href="#top">Тише</a><span class="demo">Демо</span></div>
+<nav aria-label="На странице"><a href="#house">О доме</a><a href="#gallery">Фотографии</a><a href="#terms">Условия</a></nav>
+<button class="nav-date" data-book aria-haspopup="dialog">Выбрать даты <span data-arrow></span></button>
+</header>
+<div class="intro">
+<p class="caps"><i></i>Зима 2026 / 27</p>
+<h1>Дом среди<br><em>сосен</em></h1>
+<p class="lead">Камин, окна в пол и лес за порогом.<br>Целый дом для 1–4 гостей.</p>
+</div>
+<div class="finder" id="formbar" tabindex="-1">
+<button class="field dates" data-book aria-haspopup="dialog">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h.3m4 0h.3"/></svg>
+<span><small>Заезд и выезд</small><b id="chosen">Выберите даты</b></span>
+</button>
+<div class="field visitors"><span><small>Гости</small><b id="heads">2 гостя</b></span><div class="stepper"><button class="smallctrl" data-step="-1" aria-label="Убрать гостя">−</button><button class="smallctrl" data-step="1" aria-label="Добавить гостя">+</button></div></div>
+<div class="field summary"><span><small id="costtext">Весь дом</small><b id="cost">от 8 900 ₽ / ночь</b></span></div>
+<button data-book aria-haspopup="dialog" class="act" id="go">Проверить даты <span data-arrow></span></button>
+</div>
+<div class="trail"><a href="#house"><span data-arrow></span>Внутри дома</a><span id="hostnote">Демо · без брони и оплаты</span></div>
+</div>
+</section>
+<section class="story wrap" id="house">
+<div class="story-title"><p class="caps"><i></i>Всё для отдыха</p><h2>За окном <em>лес,</em><br>внутри <em>тепло</em></h2></div>
+<div class="story-copy">
+<p>По утрам варите кофе на кухне и завтракайте с видом на сосны. После прогулки растопите камин. Дрова уже у печи.</p>
+<ul><li>Отдельная спальня</li><li>Раскладной диван в гостиной</li><li>Душ, полотенца и постельное бельё</li></ul></div>
+</section>
+<section id="gallery" aria-label="Фотографии дома" class="gallery">
+<figure><img id="photo" loading="lazy" fetchpriority="low" width="1672" height="941" src="./interior.webp" alt="Гостиная с видом на сосны и дровяным камином"></figure>
+<div class="gbar wrap"><span id="picname" aria-live="polite">01 / 03 · Гостиная</span><div><button class="smallctrl prev" id="previous" aria-label="Предыдущее фото"><span data-arrow></span></button><button class="smallctrl" id="next" aria-label="Следующее фото"><span data-arrow></span></button></div></div>
+</section>
+<section id="terms" class="terms wrap">
+<img src="./detail.webp" fetchpriority="low" width="1122" height="1402" loading="lazy" alt="Книга и горячий кофе у окна">
+<div><p class="caps"><i></i>Перед поездкой</p>
+<h2>Детали <em>отдыха</em></h2>
+<details open><summary>Когда заезд и выезд?</summary><p>Заезжайте после 15:00, выезд до 12:00. Оплачиваются только ночи. Утром можно уехать, даже если на этот день уже есть заезд.</p></details>
+<details><summary>Как рассчитывается стоимость?</summary><p id="rules">Цена указана за весь дом для 1–4 гостей. Ночи с пятницы и субботы считаем по тарифу выходного дня.</p></details>
+<details><summary>Можно ли забронировать дом?</summary><p>Это вымышленный дом. В демо можно выбрать даты зимы 2026/27 и увидеть стоимость поездки. Брони и оплаты нет. При обновлении страницы выбор сбросится.</p></details>
+<button class="act" data-book aria-haspopup="dialog">Выбрать даты <span data-arrow></span></button>
+</div>
+</section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#top">Тише</a><small>Демо вымышленного дома · Зима 2026 / 27</small><a href="#formbar">К выбору дат</a></div></footer>
+<dialog id="picker" aria-labelledby="modal-heading"></dialog>
+<noscript>Для расчёта стоимости включите JavaScript.</noscript>
+</body></html>
